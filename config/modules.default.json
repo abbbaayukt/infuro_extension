@@ -1,0 +1,296 @@
+{
+  "$schema": "./modules.schema.json",
+  "version": 1,
+  "alwaysOn": [],
+  "modules": [
+    {
+      "id": "frontend",
+      "label": "Frontend (Angular)",
+      "kind": "frontend",
+      "cwd": "frontend",
+      "envFile": null,
+      "defaultEnabled": false,
+      "defaultMode": "serve",
+      "defaultBuild": "skip",
+      "modes": [
+        "serve"
+      ],
+      "builds": [
+        "skip"
+      ]
+    },
+    {
+      "id": "auth",
+      "label": "Auth",
+      "kind": "nest",
+      "nestProject": "auth",
+      "cwd": "backend",
+      "envFile": "apps/auth/.env.auth",
+      "port": 3000,
+      "defaultEnabled": false,
+      "defaultMode": "watch",
+      "defaultBuild": "skip",
+      "modes": [
+        "watch",
+        "start"
+      ],
+      "builds": [
+        "skip",
+        "rebuild"
+      ]
+    },
+    {
+      "id": "crm",
+      "label": "CRM",
+      "kind": "nest",
+      "nestProject": "crm",
+      "cwd": "backend",
+      "envFile": "apps/crm/.env.crm",
+      "port": 3001,
+      "defaultEnabled": false,
+      "defaultMode": "watch",
+      "defaultBuild": "skip",
+      "modes": [
+        "watch",
+        "start"
+      ],
+      "builds": [
+        "skip",
+        "rebuild"
+      ],
+      "startAfter": [
+        "auth"
+      ]
+    },
+    {
+      "id": "inventory",
+      "label": "Inventory",
+      "kind": "nest",
+      "nestProject": "inventory",
+      "cwd": "backend",
+      "envFile": "apps/inventory/.env.inventory",
+      "port": 3002,
+      "defaultEnabled": true,
+      "defaultMode": "watch",
+      "defaultBuild": "skip",
+      "modes": [
+        "watch",
+        "start"
+      ],
+      "builds": [
+        "skip",
+        "rebuild"
+      ],
+      "startAfter": [
+        "auth"
+      ]
+    },
+    {
+      "id": "accounting",
+      "label": "Accounting",
+      "kind": "nest",
+      "nestProject": "accounting",
+      "cwd": "backend",
+      "envFile": "apps/accounting/.env.accounting",
+      "port": 3003,
+      "defaultEnabled": true,
+      "defaultMode": "watch",
+      "defaultBuild": "skip",
+      "modes": [
+        "watch",
+        "start"
+      ],
+      "builds": [
+        "skip",
+        "rebuild"
+      ],
+      "startAfter": [
+        "auth"
+      ]
+    },
+    {
+      "id": "hrm",
+      "label": "HRM",
+      "kind": "nest",
+      "nestProject": "hrm",
+      "cwd": "backend",
+      "envFile": "apps/hrm/.env.hrm",
+      "port": 3004,
+      "defaultEnabled": false,
+      "defaultMode": "watch",
+      "defaultBuild": "skip",
+      "modes": [
+        "watch",
+        "start"
+      ],
+      "builds": [
+        "skip",
+        "rebuild"
+      ],
+      "startAfter": [
+        "auth"
+      ]
+    },
+    {
+      "id": "sales",
+      "label": "Sales",
+      "kind": "nest",
+      "nestProject": "sales",
+      "cwd": "backend",
+      "envFile": "apps/sales/.env.sales",
+      "port": 3005,
+      "defaultEnabled": true,
+      "defaultMode": "watch",
+      "defaultBuild": "skip",
+      "modes": [
+        "watch",
+        "start"
+      ],
+      "builds": [
+        "skip",
+        "rebuild"
+      ],
+      "startAfter": [
+        "auth"
+      ]
+    },
+    {
+      "id": "smart-hub",
+      "label": "Smart Hub",
+      "kind": "nest",
+      "nestProject": "smart-hub",
+      "cwd": "backend",
+      "envFile": "apps/smart-hub/.env.smart-hub",
+      "port": 3007,
+      "defaultEnabled": true,
+      "defaultMode": "watch",
+      "defaultBuild": "skip",
+      "modes": [
+        "watch",
+        "start"
+      ],
+      "builds": [
+        "skip",
+        "rebuild"
+      ],
+      "startAfter": [
+        "auth"
+      ]
+    },
+    {
+      "id": "integrations",
+      "label": "Integrations",
+      "kind": "nest",
+      "nestProject": "integrations",
+      "cwd": "backend",
+      "envFile": "apps/integrations/.env.integrations",
+      "port": 3009,
+      "defaultEnabled": false,
+      "defaultMode": "watch",
+      "defaultBuild": "skip",
+      "modes": [
+        "watch",
+        "start"
+      ],
+      "builds": [
+        "skip",
+        "rebuild"
+      ],
+      "startAfter": [
+        "auth"
+      ]
+    },
+    {
+      "id": "mfg",
+      "label": "Manufacturing",
+      "kind": "nest",
+      "nestProject": "mfg",
+      "cwd": "backend",
+      "envFile": "apps/mfg/.env.mfg",
+      "port": 3011,
+      "defaultEnabled": false,
+      "defaultMode": "watch",
+      "defaultBuild": "skip",
+      "modes": [
+        "watch",
+        "start"
+      ],
+      "builds": [
+        "skip",
+        "rebuild"
+      ],
+      "startAfter": [
+        "auth"
+      ]
+    },
+    {
+      "id": "procurement",
+      "label": "Procurement",
+      "kind": "nest",
+      "nestProject": "procurement",
+      "cwd": "backend",
+      "envFile": "apps/procurement/.env.procurement",
+      "port": 3012,
+      "defaultEnabled": true,
+      "defaultMode": "watch",
+      "defaultBuild": "skip",
+      "modes": [
+        "watch",
+        "start"
+      ],
+      "builds": [
+        "skip",
+        "rebuild"
+      ],
+      "startAfter": [
+        "auth"
+      ]
+    },
+    {
+      "id": "project",
+      "label": "Project",
+      "kind": "nest",
+      "nestProject": "project",
+      "cwd": "backend",
+      "envFile": null,
+      "port": 3013,
+      "defaultEnabled": false,
+      "defaultMode": "watch",
+      "defaultBuild": "skip",
+      "modes": [
+        "watch",
+        "start"
+      ],
+      "builds": [
+        "skip",
+        "rebuild"
+      ],
+      "startAfter": [
+        "auth"
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "kind": "nest",
+      "nestProject": "education",
+      "cwd": "backend",
+      "envFile": null,
+      "port": 3014,
+      "defaultEnabled": false,
+      "defaultMode": "watch",
+      "defaultBuild": "skip",
+      "modes": [
+        "watch",
+        "start"
+      ],
+      "builds": [
+        "skip",
+        "rebuild"
+      ],
+      "startAfter": [
+        "auth"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Infuro Dev Runner modules",
+  "type": "object",
+  "required": ["modules"],
+  "properties": {
+    "version": { "type": "number" },
+    "alwaysOn": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Module ids that cannot be disabled (default: frontend, auth)."
+    },
+    "modules": {
+      "type": "array",
+      "description": "Add a new object here to register another module later.",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "kind", "cwd"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "kind": { "enum": ["frontend", "nest", "custom"] },
+          "nestProject": { "type": "string" },
+          "cwd": { "type": "string", "description": "Relative to workspace root" },
+          "envFile": {
+            "type": ["string", "null"],
+            "description": "Relative to cwd (Nest app .env) or null"
+          },
+          "port": { "type": "number" },
+          "defaultEnabled": { "type": "boolean" },
+          "defaultMode": { "type": "string" },
+          "defaultBuild": { "enum": ["skip", "rebuild"] },
+          "modes": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "builds": {
+            "type": "array",
+            "items": { "enum": ["skip", "rebuild"] }
+          },
+          "customStartCommand": {
+            "type": "string",
+            "description": "For kind=custom: shell command to start (cwd applied)"
+          },
+          "customBuildCommand": {
+            "type": "string",
+            "description": "For kind=custom: shell command when build=rebuild"
+          },
+          "startAfter": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Module ids that should start before this one (among the selected set)"
+          }
+        }
+      }
+    }
+  }
+}

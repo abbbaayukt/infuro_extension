@@ -1,0 +1,13 @@
+.vscode/**
+src/**
+node_modules/**
+**/*.ts
+**/*.map
+.gitignore
+.vscodeignore
+tsconfig.json
+install.ps1
+*.vsix
+dist/**
+**/*.md
+!README.md

@@ -1,0 +1,100 @@
+{
+  "name": "infuro-dev-runner",
+  "displayName": "Infuro Dev Runner",
+  "description": "Start Infuro ERP frontend and Nest modules — one terminal per module, selectable watch/build/env.",
+  "version": "0.4.0",
+  "publisher": "infuro",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:infuroDevRunner.panel",
+    "onCommand:infuroDevRunner.open",
+    "onCommand:infuroDevRunner.startSelected",
+    "onCommand:infuroDevRunner.stopAll"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "infuroDevRunner.open",
+        "title": "Infuro Dev: Open Runner",
+        "icon": "$(play)"
+      },
+      {
+        "command": "infuroDevRunner.startSelected",
+        "title": "Infuro Dev: Start Selected Modules"
+      },
+      {
+        "command": "infuroDevRunner.stopAll",
+        "title": "Infuro Dev: Stop All Modules"
+      },
+      {
+        "command": "infuroDevRunner.reloadConfig",
+        "title": "Infuro Dev: Reload Modules Config"
+      },
+      {
+        "command": "infuroDevRunner.openConfig",
+        "title": "Infuro Dev: Edit Modules Config"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "infuroDev",
+          "title": "Infuro Dev",
+          "icon": "media/infuro.svg"
+        }
+      ]
+    },
+    "views": {
+      "infuroDev": [
+        {
+          "type": "webview",
+          "id": "infuroDevRunner.panel",
+          "name": "Modules"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "infuroDevRunner.startSelected",
+          "when": "view == infuroDevRunner.panel",
+          "group": "navigation@1"
+        },
+        {
+          "command": "infuroDevRunner.stopAll",
+          "when": "view == infuroDevRunner.panel",
+          "group": "navigation@2"
+        },
+        {
+          "command": "infuroDevRunner.openConfig",
+          "when": "view == infuroDevRunner.panel",
+          "group": "navigation@3"
+        },
+        {
+          "command": "infuroDevRunner.reloadConfig",
+          "when": "view == infuroDevRunner.panel",
+          "group": "navigation@4"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "package": "npm run compile && node -e \"require('fs').mkdirSync('dist',{recursive:true})\" && vsce package --allow-missing-repository --out dist/infuro-dev-runner.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.3.3"
+  }
+}
